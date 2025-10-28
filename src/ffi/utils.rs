@@ -69,7 +69,7 @@ pub fn get_format_for_locale<T>(
         );
         let temp_loc = newlocale(
             category.to_os_mask() as i32,
-            locale.to_string().as_ptr() as *const i8,
+            locale.to_string().as_ptr() as *const libc::c_char,
             curr_loc,
         );
         if temp_loc == null_loc {

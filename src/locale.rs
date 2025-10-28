@@ -143,7 +143,7 @@ fn set_locale_wrapper(category: i32, new_locale_str: &str) -> bool {
     // does type transformation, logging, and error handling.
     unsafe {
         let curr_locale = uselocale(QUERY_LOCALE);
-        let new_locale = newlocale(category, new_locale_str.as_ptr() as *const i8, curr_locale);
+        let new_locale = newlocale(category, new_locale_str.as_ptr() as *const libc::c_char, curr_locale);
         match uselocale(new_locale) {
             QUERY_LOCALE => {
                 debug!("setlocale({}, {:#?}) returned null", category, new_locale);
